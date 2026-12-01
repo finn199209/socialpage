@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="仅使用虚构或脱敏数据的非官方参保信息编辑及模拟预览工具。">
+  <title>参保信息预览（模拟·非官方）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/startup.js"></script>
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/utils.js"></script>
+  <script defer src="./assets/js/data.js"></script>
+  <script defer src="./assets/js/storage.js"></script>
+  <script defer src="./assets/js/auth.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <h1><span id="app-heading-main">参保信息预览</span><span class="simulation-label">（模拟·非官方）</span></h1>
+    <svg class="preview-menu" viewBox="0 0 87 32" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="86" height="31" rx="15.5" fill="white" stroke="#f1f1f1"/><path d="M43.5 6v20" stroke="#eee"/><g fill="#202020"><circle cx="15" cy="16" r="2.1"/><circle cx="22" cy="16" r="3"/><circle cx="29" cy="16" r="2.1"/></g><circle cx="65" cy="16" r="7" fill="none" stroke="#202020" stroke-width="2.1"/><circle cx="65" cy="16" r="3.8" fill="#202020"/></svg>
+  </header>
+  <main>
+    <p id="startup-error" class="message" role="alert" hidden></p>
+    <section id="login-view" class="login-view" aria-labelledby="login-title">
+      <h2 id="login-title">密码演示入口</h2>
+      <p class="hint">仅使用虚构或脱敏测试数据。前端密码只是演示操作门槛，不能保护敏感资料。</p>
+      <form id="login-form" novalidate onsubmit="return false">
+        <label class="field" for="password"><span>演示密码</span><input id="password" type="password" autocomplete="off" enterkeyhint="go" aria-describedby="login-error"></label>
+        <p id="login-error" class="message" role="alert" hidden></p>
+        <button type="submit" disabled data-startup-pending>进入</button>
+      </form>
+    </section>
+    <section id="edit-view" aria-labelledby="edit-title" hidden>
+      <h2 id="edit-title" tabindex="-1">编辑参保信息</h2>
+      <p class="hint">仅用于模拟信息预览，请勿输入真实个人资料。缴费基数留空与填写 0 分别保存。</p>
+      <p id="load-error" class="message" role="alert" hidden></p>
+      <form id="edit-form" novalidate onsubmit="return false">
+        <section aria-labelledby="person-title">
+          <h3 id="person-title">查询时间与参保人</h3>
+          <div id="person-fields" class="field-grid"></div>
+        </section>
+        <section aria-labelledby="months-title">
+          <h3 id="months-title">历年参保年限</h3>
+          <p class="hint">累计月数分别填写，不根据缴费明细自动计算。</p>
+          <div id="month-fields" class="field-grid"></div>
+        </section>
+        <section aria-labelledby="records-title">
+          <h3 id="records-title">近两年参保缴费明细</h3>
+          <p id="range-warning" class="message range-warning" role="status" hidden></p>
+          <p id="edit-table-help" class="hint">表格可左右滑动查看和编辑全部字段。缴费时段格式：YYYYMM。</p>
+          <div id="edit-records" class="table-scroll" role="region" aria-label="编辑缴费明细，可横向滚动" tabindex="0" aria-describedby="edit-table-help"></div>
+        </section>
+        <section aria-labelledby="notes-title">
+          <h3 id="notes-title">备注与验真码</h3>
+          <div id="note-fields" class="field-grid"></div>
+        </section>
+        <section aria-labelledby="units-title">
+          <h3 id="units-title">单位信息</h3>
+          <div id="unit-fields" class="unit-fields"></div>
+        </section>
+        <p id="save-error" class="message" role="alert" hidden></p>
+        <div class="form-actions"><button type="submit" disabled data-startup-pending>保存并预览</button></div>
+      </form>
+    </section>
+    <section id="preview-view" aria-labelledby="preview-title" hidden>
+      <div class="preview-actions"><h2 id="preview-title" class="sr-only" tabindex="-1">已保存的信息</h2><button id="back-to-edit" type="button" class="secondary" aria-label="返回编辑">返回编辑</button></div>
+      <div id="preview-frame"><div id="preview-content"></div></div>
+    </section>
+    <noscript>此本地模拟工具需要启用 JavaScript。</noscript>
+  </main>
+</body>
+</html>

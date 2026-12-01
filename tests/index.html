@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原生浏览器测试 · 社保信息模拟工具</title>
+  <style>
+    body { margin: 0 auto; padding: 20px; max-width: 960px; color: #111; background: #fff; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+    h1 { font-size: 22px; }
+    li { margin-block: 10px; }
+    .failed { font-weight: 700; }
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>原生浏览器测试</h1>
+  <p>使用虚构数据和内存存储，自动测试纯函数、数据校验、保存及会话模块，并在隔离的真实应用页面中测试提交、预览、恢复、异常及移动视口布局。不读写浏览器业务存储；视口模拟不等同于 iPhone 真机验证。</p>
+  <p id="summary" role="status" aria-live="polite">正在运行……</p>
+  <ol id="results"></ol>
+  <script defer src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/utils.js"></script>
+  <script defer src="../assets/js/data.js"></script>
+  <script defer src="../assets/js/storage.js"></script>
+  <script defer src="../assets/js/auth.js"></script>
+  <script defer src="./test.js"></script>
+</body>
+</html>
